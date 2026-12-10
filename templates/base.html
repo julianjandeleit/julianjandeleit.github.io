@@ -6,7 +6,56 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     
     <title>{% if page is defined and page.title %}{{ page.title }} | {% elif section is defined and section.title %}{{ section.title }} | {% endif %}{{ config.title }}</title>
-    <meta name="description" content="{% if page is defined and page.description %}{{ page.description }}{% elif section is defined and section.description %}{{ section.description }}{% else %}{{ config.description }}{% endif %}">
+    <meta name="description" content="{% if page is defined and page.description %}{{ page.description }}{% elif section is defined and section.description %}{{ section.description }}{% else %}{{ config.description }}{% endif %}">    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="{{ current_url | safe }}">
+    
+    <!-- Open Graph -->
+    <meta property="og:site_name" content="{{ config.extra.name }}">
+    <meta property="og:title" content="{% if page is defined and page.title %}{{ page.title }} | {% elif section is defined and section.title %}{{ section.title }} | {% endif %}{{ config.extra.name }}">
+    <meta property="og:description" content="{% if page is defined and page.description %}{{ page.description }}{% elif section is defined and section.description %}{{ section.description }}{% else %}{{ config.description }}{% endif %}">
+    <meta property="og:url" content="{{ current_url | safe }}">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="{{ get_url(path="media/avatar.png") }}">
+    <meta property="og:image:alt" content="{{ config.extra.name }}">
+    
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{% if page is defined and page.title %}{{ page.title }} | {% elif section is defined and section.title %}{{ section.title }} | {% endif %}{{ config.extra.name }}">
+    <meta name="twitter:description" content="{% if page is defined and page.description %}{{ page.description }}{% elif section is defined and section.description %}{{ section.description }}{% else %}{{ config.description }}{% endif %}">
+    <meta name="twitter:image" content="{{ get_url(path="media/avatar.png") }}">
+    
+    <!-- Structured data: website name and person -->
+    {% if current_path == "/" %}
+    {% set social_data = load_data(path="data/social.toml") %}
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "name": {{ config.extra.name | json_encode | safe }},
+          "alternateName": {{ config.title | json_encode | safe }},
+          "url": {{ config.base_url | json_encode | safe }}
+        },
+        {
+          "@type": "Person",
+          "name": {{ config.extra.name | json_encode | safe }},
+          "url": {{ config.base_url | json_encode | safe }},
+          "image": {{ get_url(path="media/avatar.png") | json_encode | safe }},
+          "jobTitle": {{ config.extra.role | json_encode | safe }},
+          "sameAs": [
+            {% for social in social_data.social %}
+            {% if social.name != "Email" %}
+            {{ social.url | json_encode | safe }}{% if not loop.last %},{% endif %}
+            {% endif %}
+            {% endfor %}
+          ]
+        }
+      ]
+    }
+    </script>
+    {% endif %}
     
     <!-- CSS -->
     <link rel="stylesheet" href="{{ get_url(path="style.css") }}">
