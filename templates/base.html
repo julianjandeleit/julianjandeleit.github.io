@@ -11,7 +11,7 @@
     <link rel="canonical" href="{{ current_url | safe }}">
     
     <!-- Open Graph -->
-    <meta property="og:site_name" content="{{ config.extra.name }}">
+    <meta property="og:site_name" content="julian.jandeleit.org">
     <meta property="og:title" content="{% if page is defined and page.title %}{{ page.title }} | {% elif section is defined and section.title %}{{ section.title }} | {% endif %}{{ config.extra.name }}">
     <meta property="og:description" content="{% if page is defined and page.description %}{{ page.description }}{% elif section is defined and section.description %}{{ section.description }}{% else %}{{ config.description }}{% endif %}">
     <meta property="og:url" content="{{ current_url | safe }}">
@@ -34,8 +34,7 @@
       "@graph": [
         {
           "@type": "WebSite",
-          "name": {{ config.extra.name | json_encode | safe }},
-          "alternateName": {{ config.title | json_encode | safe }},
+          "name": "julian.jandeleit.org",
           "url": {{ config.base_url | json_encode | safe }}
         },
         {
